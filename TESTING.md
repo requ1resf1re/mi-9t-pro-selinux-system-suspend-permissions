@@ -34,4 +34,4 @@ The absence of matching denials applies only to the log that was checked. It doe
 
 This is a successful installation and reboot test on one specific device/software configuration. It does not establish compatibility with other devices, ROMs, Android releases, or Magisk versions.
 
-The test does not establish that unrelated SELinux denials from other domains are fixed. No broad SELinux permissions or permissive-mode changes are part of this module.
+The test does not establish that unrelated SELinux denials from other domains are fixed. The module adds no permissions for other domains and makes no permissive-mode changes.
