@@ -28,8 +28,10 @@ After reboot, the following were confirmed:
 - The live policy contained the expected permissions.
 - The verification check found no matching `system_suspend` AVC denials in the available kernel log.
 
+The absence of matching denials applies only to the log that was checked. It does not prove that all possible workloads, sysfs paths, or sleep/wake scenarios were exercised.
+
 ## Scope of this result
 
-This is a successful test on one specific device/software configuration. It does not establish compatibility with other devices, ROMs, Android releases, or Magisk versions.
+This is a successful installation and reboot test on one specific device/software configuration. It does not establish compatibility with other devices, ROMs, Android releases, or Magisk versions.
 
 The test does not establish that unrelated SELinux denials from other domains are fixed. No broad SELinux permissions or permissive-mode changes are part of this module.
