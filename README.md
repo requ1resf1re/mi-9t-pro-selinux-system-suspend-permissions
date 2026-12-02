@@ -21,10 +21,8 @@ Version **1.0.4** adds eight read-only SELinux allow rules for the Android `syst
 
 The module supplies eight allow rules through Magisk's standard `sepolicy.rule` mechanism:
 
-- `system_suspend` can open the generic `sysfs` directory and read selected `sysfs` files.
-- `system_suspend` can open/read directories and read selected files labelled `vendor_sysfs_battery_supply`.
-- The same directory/file access is granted for `vendor_sysfs_usb_supply`.
-- The same directory/file access is granted for `vendor_sysfs_usbpd_device`.
+- For the generic `sysfs` type, `system_suspend` receives directory `open` permission and file `getattr`, `open`, and `read` permissions.
+- For `vendor_sysfs_battery_supply`, `vendor_sysfs_usb_supply`, and `vendor_sysfs_usbpd_device`, it receives directory `open`/`read` and file `getattr`/`open`/`read` permissions.
 
 The rules grant only directory `open`/`read` and file `getattr`/`open`/`read` permissions for the listed SELinux types. They do not grant write access. **Important:** SELinux rules are type-based, not path-based. In particular, the generic `sysfs` file rule applies to files carrying the `sysfs` label, not just the exact nodes observed during debugging. The rules are limited to the `system_suspend` domain, but the labels may cover more than one filesystem path.
 
