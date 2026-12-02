@@ -1,0 +1,8 @@
+# Local build and operating-system files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.swp
+*~
