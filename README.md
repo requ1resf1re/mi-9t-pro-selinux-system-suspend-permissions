@@ -15,7 +15,7 @@ Version **1.0.4** adds eight read-only SELinux allow rules for the Android `syst
 | Tested software | MIUI 12.5.2 Global, Android 11, Magisk 31.1 |
 | SELinux | Enforcing |
 
-**Compatibility:** the confirmed test is on the configuration above. Other ROMs, Android versions, Magisk versions, and devices have not been independently validated. This is not a universal Xiaomi fix.
+**Compatibility:** the confirmed test is on the configuration above. Other ROMs, Android versions, Magisk versions, and devices have not been independently validated. This is not a universal Xiaomi fix. See [TESTING.md](TESTING.md) for the recorded test and its limitations.
 
 ## What it changes
 
@@ -24,7 +24,7 @@ The module supplies eight allow rules through Magisk's standard `sepolicy.rule` 
 - For the generic `sysfs` type, `system_suspend` receives directory `open` permission and file `getattr`, `open`, and `read` permissions.
 - For `vendor_sysfs_battery_supply`, `vendor_sysfs_usb_supply`, and `vendor_sysfs_usbpd_device`, it receives directory `open`/`read` and file `getattr`/`open`/`read` permissions.
 
-The rules grant only directory `open`/`read` and file `getattr`/`open`/`read` permissions for the listed SELinux types. They do not grant write access. **Important:** SELinux rules are type-based, not path-based. In particular, the generic `sysfs` file rule applies to files carrying the `sysfs` label, not just the exact nodes observed during debugging. The rules are limited to the `system_suspend` domain, but the labels may cover more than one filesystem path.
+The rules grant only the directory and file permissions listed above. They do not grant write access. **Important:** SELinux rules are type-based, not path-based. In particular, the generic `sysfs` file rule applies to files carrying the `sysfs` label, not just the exact nodes observed during debugging. The rules are limited to the `system_suspend` domain, but the labels may cover more than one filesystem path.
 
 ## Safety and design
 
