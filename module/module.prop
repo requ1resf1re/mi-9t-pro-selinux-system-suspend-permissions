@@ -1,0 +1,6 @@
+id=system_suspend_permissions
+name=System Suspend SELinux Permissions
+version=1.0.4
+versionCode=104
+author=R1
+description=Adds narrowly scoped read-only SELinux permissions for system_suspend sysfs access on Xiaomi Mi 9T Pro.
