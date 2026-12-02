@@ -1,6 +1,5 @@
 # System Suspend SELinux Permissions
 
-Author: R1  
 Version: 1.0.4
 
 This Magisk module adds eight read-only SELinux permissions for the `system_suspend` domain to access generic sysfs, battery-supply, USB-supply, and USB-PD sysfs types.
