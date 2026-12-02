@@ -1,6 +1,6 @@
 # Mi 9T Pro — System Suspend SELinux Permissions
 
-A small Magisk module by **R1** for the Xiaomi Mi 9T Pro (codename `raphael`).
+A Magisk module for the Xiaomi Mi 9T Pro (codename `raphael`).
 
 Version **1.0.4** adds narrowly scoped, read-only SELinux permissions that allow the Android `system_suspend` domain to inspect selected sysfs, battery-supply, USB-supply, and USB-PD sysfs nodes. It addresses the corresponding `system_suspend` SELinux access denials without switching SELinux to permissive mode or replacing policy rules from other modules.
 
@@ -10,8 +10,7 @@ Version **1.0.4** adds narrowly scoped, read-only SELinux permissions that allow
 |---|---|
 | Version | 1.0.4 |
 | Version code | 104 |
-| Author | R1 |
-| Status | Stable; tested on the maintainer's device |
+| Status | Stable; tested on one device configuration |
 | Target device | Xiaomi Mi 9T Pro Global (`raphael_global`) |
 | Tested software | MIUI 12.5.2 Global, Android 11, Magisk 31.1 |
 | SELinux | Enforcing |
@@ -41,7 +40,7 @@ The module is intentionally narrow. It does not attempt to silence unrelated SEL
 
 ## Installation
 
-1. Download `releases/system_suspend_permissions_v1.0.4_R1.zip` from this repository.
+1. Download the v1.0.4 ZIP from the **Releases** section.
 2. Open Magisk.
 3. Choose **Modules → Install from storage** and select the ZIP.
 4. Confirm that the installer reports the Magisk temporary directory and verifies the pre-init directory.
@@ -96,20 +95,17 @@ module/
 docs/
   testing.md
 releases/
-  system_suspend_permissions_v1.0.4_R1.zip
+  system_suspend_permissions_v1.0.4.zip
   SHA256SUMS
 CHANGELOG.md
 SECURITY.md
+TESTING.md
 ```
 
 ## Checksums
 
-SHA-256 of `system_suspend_permissions_v1.0.4_R1.zip`:
-
-```text
-f42e568a33d1f8690fe69772db6b943b52a1a6fb30c5d18e8c53150c628b236b
-```
+SHA-256 of the v1.0.4 ZIP is published in `releases/SHA256SUMS`.
 
 ## License
 
-No open-source license has been assigned to this repository. Do not assume permission to redistribute or modify the project.
+No open-source license has been assigned to this repository. Public visibility does not grant permission to redistribute, modify, or reuse the code. All rights remain with the applicable copyright holder unless a license is added.
