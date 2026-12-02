@@ -24,5 +24,5 @@ The module is limited to the `system_suspend` domain. Denials from other domains
 
 ## Release artifact
 
-- File: `system_suspend_permissions_v1.0.4_R1.zip`
-- SHA-256: `f42e568a33d1f8690fe69772db6b943b52a1a6fb30c5d18e8c53150c628b236b`
+- Version: `1.0.4`
+- SHA-256: recorded in `releases/SHA256SUMS`
