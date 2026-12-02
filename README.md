@@ -1,67 +1,115 @@
 # Mi 9T Pro — System Suspend SELinux Permissions
 
-A narrowly scoped Magisk module for the Xiaomi Mi 9T Pro (\`raphael\`) that grants the Android \`system_suspend\` SELinux domain read-only access to selected sysfs interfaces used for battery, USB and USB-PD information.
+A small Magisk module by **R1** for the Xiaomi Mi 9T Pro (codename `raphael`).
 
-**Stable release:** v1.0.4  
-**Author:** R1  
-**Repository visibility:** Private
+Version **1.0.4** adds narrowly scoped, read-only SELinux permissions that allow the Android `system_suspend` domain to inspect selected sysfs, battery-supply, USB-supply, and USB-PD sysfs nodes. It addresses the corresponding `system_suspend` SELinux access denials without switching SELinux to permissive mode or replacing policy rules from other modules.
+
+## Release status
+
+| Item | Value |
+|---|---|
+| Version | 1.0.4 |
+| Version code | 104 |
+| Author | R1 |
+| Status | Stable; tested on the maintainer's device |
+| Target device | Xiaomi Mi 9T Pro Global (`raphael_global`) |
+| Tested software | MIUI 12.5.2 Global, Android 11, Magisk 31.1 |
+| SELinux | Enforcing |
+
+**Compatibility:** the confirmed test is on the configuration above. Other ROMs, Android versions, Magisk versions, and devices have not been independently validated. This is not a universal Xiaomi fix.
 
 ## What it changes
 
-The module adds eight SELinux allow rules through Magisk's standard \`sepolicy.rule\` mechanism. The rules permit directory opening/reading and file metadata/read access for these SELinux types:
+The module supplies eight allow rules through Magisk's standard `sepolicy.rule` mechanism:
 
-- \`sysfs\`
-- \`vendor_sysfs_battery_supply\`
-- \`vendor_sysfs_usb_supply\`
-- \`vendor_sysfs_usbpd_device\`
+- `system_suspend` can open the generic `sysfs` directory and read selected `sysfs` files.
+- `system_suspend` can open/read directories and read selected files labelled `vendor_sysfs_battery_supply`.
+- The same directory/file access is granted for `vendor_sysfs_usb_supply`.
+- The same directory/file access is granted for `vendor_sysfs_usbpd_device`.
 
-It is limited to the \`system_suspend\` domain. It does not set SELinux to permissive, replace the aggregate policy file, change system properties, or install boot/service scripts.
+The rules are limited to directory traversal and read-related permissions (`open`, `read`, and `getattr`). They do not grant write access.
 
-## Tested configuration
+## Safety and design
 
-The v1.0.4 release was installed and reboot-tested on this configuration:
+- SELinux remains **Enforcing**.
+- No global permissive mode is enabled.
+- No boot scripts, system overlays, or property modifications are included.
+- The module does not replace the aggregate pre-init policy file or other modules' rules.
+- `customize.sh` resolves Magisk's temporary directory with `magisk --path`, exports `MAGISKTMP`, and verifies the pre-init directory before Magisk aggregates module policy files.
 
-- Xiaomi Mi 9T Pro Global (\`raphael_global\`)
-- MIUI 12.5.2 Global / Android 11
-- Magisk 31.1
-- SELinux Enforcing
-
-After reboot, all eight rules were present in the live policy and no \`system_suspend\` AVC denials were found in the verification check. This is a device-specific test result, not a claim of compatibility with every Xiaomi device or ROM.
+The module is intentionally narrow. It does not attempt to silence unrelated SELinux denials from other domains.
 
 ## Installation
 
-1. Download \`releases/system_suspend_permissions_v1.0.4_R1.zip\` from this repository.
-2. Open Magisk and choose **Modules → Install from storage**.
-3. Select the ZIP and allow installation to finish.
-4. Reboot.
-5. Confirm that SELinux remains Enforcing and that the module is enabled.
+1. Download `releases/system_suspend_permissions_v1.0.4_R1.zip` from this repository.
+2. Open Magisk.
+3. Choose **Modules → Install from storage** and select the ZIP.
+4. Confirm that the installer reports the Magisk temporary directory and verifies the pre-init directory.
+5. Reboot.
 
-Do not manually replace \`/data/unencrypted/magisk/sepolicy.rule\`: Magisk aggregates policy rules from enabled modules, and replacing that file can discard rules belonging to other modules.
+Use the Magisk app to install this package. Do not assume compatibility with other recovery installers.
 
 ## Verification
 
-With ADB or a root shell:
+After reboot, check that SELinux is still enforcing:
 
-\`\`\`sh
-getenforce
-ls -l /data/adb/modules/system_suspend_permissions/
-su -c 'magiskpolicy --print | grep system_suspend'
-su -c 'dmesg | grep "avc: denied" | grep "scontext=u:r:system_suspend:s0"'
-\`\`\`
+```sh
+su -c getenforce
+```
 
-Expected: \`getenforce\` reports \`Enforcing\`; the module directory contains \`module.prop\` and \`sepolicy.rule\`; the live policy includes the eight rules. An empty final command output means no matching denials were present in the readable kernel log at that time.
+Expected output:
 
-## Removal
+```text
+Enforcing
+```
 
-Disable or remove **System Suspend SELinux Permissions** from Magisk's Modules page, then reboot. Do not remove or edit other modules' policy files.
+Confirm that the module is installed:
+
+```sh
+su -c 'ls -la /data/adb/modules/system_suspend_permissions'
+```
+
+Inspect the installed rules:
+
+```sh
+su -c 'cat /data/adb/modules/system_suspend_permissions/sepolicy.rule'
+```
+
+For a runtime check, inspect the live policy and kernel log for `system_suspend` denials. A lack of matching denials in a short log capture is useful evidence, but is not a substitute for testing across different workloads and sleep/wake cycles.
+
+## Uninstallation
+
+1. Open Magisk → **Modules**.
+2. Disable or remove **System Suspend SELinux Permissions**.
+3. Reboot.
+4. Confirm the phone boots normally and SELinux remains enforcing.
+
+Do not manually delete or overwrite Magisk's aggregate pre-init policy file; it may contain rules contributed by other installed modules.
 
 ## Repository layout
 
-- \`module/\` — source files installed by the Magisk module
-- \`releases/\` — original installable ZIP archive
-- \`CHANGELOG.md\` — release history
-- \`TESTING.md\` — device-specific validation notes
+```text
+module/
+  module.prop
+  customize.sh
+  sepolicy.rule
+docs/
+  testing.md
+releases/
+  system_suspend_permissions_v1.0.4_R1.zip
+  SHA256SUMS
+CHANGELOG.md
+SECURITY.md
+```
 
-## Scope and licensing
+## Checksums
 
-This repository is intended to document and preserve the tested v1.0.4 package. No open-source licence is granted; all rights are reserved by the author unless a licence is added separately.
+SHA-256 of `system_suspend_permissions_v1.0.4_R1.zip`:
+
+```text
+f42e568a33d1f8690fe69772db6b943b52a1a6fb30c5d18e8c53150c628b236b
+```
+
+## License
+
+No open-source license has been assigned to this repository. Do not assume permission to redistribute or modify the project.
