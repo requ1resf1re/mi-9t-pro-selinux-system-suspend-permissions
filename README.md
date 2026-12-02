@@ -95,7 +95,7 @@ module/
 docs/
   testing.md
 releases/
-  system_suspend_permissions_v1.0.4.zip
+  system_suspend_permissions_v1.0.4_R1.zip
   SHA256SUMS
 CHANGELOG.md
 SECURITY.md
