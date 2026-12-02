@@ -14,8 +14,8 @@
 The v1.0.4 ZIP was installed through the Magisk app. The installer reported the resolved Magisk temporary directory and verified the pre-init directory:
 
 ```text
-R1: Magisk temporary directory: /debug_ramdisk
-R1: Verified pre-init directory: /debug_ramdisk/.magisk/preinit
+Magisk temporary directory: /debug_ramdisk
+Verified pre-init directory: /debug_ramdisk/.magisk/preinit
 Installing custom sepolicy rules
 Done
 ```
