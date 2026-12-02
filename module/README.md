@@ -7,14 +7,12 @@ This Magisk module adds eight read-only SELinux allow rules for the `system_susp
 
 It uses Magisk's standard `sepolicy.rule` mechanism. The installer resolves `MAGISKTMP` using `magisk --path` and verifies the pre-init directory before Magisk aggregates module policy files.
 
-SELinux remains Enforcing. The module does not replace other modules' policy rules and does not include boot scripts, system overlays, or property modifications.
+SELinux remains Enforcing. The module does not replace other modules' policy rules and does not install post-fs-data, service, or other boot-time scripts, system overlays, or property modifications.
 
 The rules grant directory `open`/`read` and file `getattr`/`open`/`read` permissions only; they do not grant write access. Because SELinux permissions are type-based, a rule can apply to multiple paths carrying the same label. The generic `sysfs` file rule is broader than a list of individually selected nodes, although it remains limited to the `system_suspend` domain.
 
 Tested on Xiaomi Mi 9T Pro Global (`raphael_global` / `raphael`), MIUI 12.5.2 Global, Android 11, Magisk 31.1. Other configurations have not been validated.
 
-See the repository's [MIT License](../LICENSE). Third-party components, if any, remain subject to their respective licences.
-
 ## License
 
-This module is distributed under the repository's [MIT License](../LICENSE). You may use, modify, and redistribute it under the terms of that license.
+Original project-authored module files are licensed under the repository's [MIT License](../LICENSE). Third-party components, if any, remain subject to their own licences.
