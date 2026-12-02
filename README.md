@@ -35,7 +35,7 @@ The rules grant only directory `open`/`read` and file `getattr`/`open`/`read` pe
 - `customize.sh` runs during installation. It resolves Magisk's temporary directory with `magisk --path`, exports `MAGISKTMP`, and verifies the pre-init directory before Magisk processes the module's policy file.
 - The ZIP includes a Magisk installer entry point under `META-INF`; the module is intended to be installed through the Magisk app.
 
-The module is intentionally narrow. It does not attempt to silence unrelated SELinux denials from other domains.
+The rules are restricted to the `system_suspend` domain, but they are type-based rather than path-specific. They do not attempt to silence unrelated SELinux denials from other domains.
 
 ## Installation
 
@@ -103,8 +103,11 @@ releases/
   SHA256SUMS
 CHANGELOG.md
 LICENSE
+LICENSES/
+  GPL-3.0.txt
 SECURITY.md
 TESTING.md
+THIRD_PARTY_NOTICES.md
 ```
 
 ## Checksums
@@ -115,4 +118,4 @@ SHA-256 of the v1.0.4 ZIP is published in `releases/SHA256SUMS`.
 
 Original project-authored material is licensed under the [MIT License](LICENSE). You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of that material, provided the copyright and permission notice are retained. The software is provided "as is", without warranty.
 
-Third-party components remain subject to their own licences; the MIT License does not replace or override those terms. The installer entry point uses Magisk's installer environment and sources Magisk-provided `util_functions.sh` from the installed Magisk setup. Magisk itself is GPL-3.0 licensed. The exact provenance of this repository's small `update-binary` wrapper should be confirmed before treating that individual file as covered by the MIT License. See [Magisk's installer documentation](https://github.com/topjohnwu/Magisk/blob/master/docs/guides.md#magisk-module-installer) and [Magisk's licence](https://github.com/topjohnwu/Magisk/blob/master/LICENSE).
+Third-party components remain subject to their own licences; the MIT License does not replace or override those terms. The `module/META-INF/com/google/android/update-binary` installer wrapper is adapted from Magisk's official module installer script and is covered by GPL-3.0-or-later. The full GPL text and attribution are provided in [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Magisk-provided `util_functions.sh` is loaded from the installed Magisk environment and is not bundled separately in this repository.
