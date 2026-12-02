@@ -1,28 +1,5 @@
-# v1.0.4 validation record
+# Testing documentation
 
-## Tested environment
+The canonical v1.0.4 validation record is maintained in [../TESTING.md](../TESTING.md).
 
-- Device: Xiaomi Mi 9T Pro Global
-- Device/codename: `raphael_global` / `raphael`
-- ROM: MIUI 12.5.2 Global
-- Android: 11
-- Magisk: 31.1
-
-## Checks performed after installation and reboot
-
-- [x] Module directory exists at `/data/adb/modules/system_suspend_permissions/`.
-- [x] Module contains `module.prop` and `sepolicy.rule`.
-- [x] SELinux reports `Enforcing`.
-- [x] All eight intended rules are present in the live policy.
-- [x] No `system_suspend` AVC denials were found in the checked kernel log.
-
-## Interpretation
-
-These checks establish that v1.0.4 installed and loaded as intended on the tested configuration. They do not establish compatibility with other devices or prove that every unrelated SELinux denial on the phone is resolved.
-
-The module is limited to the `system_suspend` domain. Denials from other domains, including `batteryd` or applications, are outside its scope and should be investigated independently.
-
-## Release artifact
-
-- Version: `1.0.4`
-- SHA-256: recorded in `releases/SHA256SUMS`
+It records the tested device and software configuration, installation output, post-reboot checks, and limitations of the test. Keeping one canonical record avoids the root and docs copies drifting out of sync.
