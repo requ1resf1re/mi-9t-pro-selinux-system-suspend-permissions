@@ -15,4 +15,4 @@ Tested on Xiaomi Mi 9T Pro Global (`raphael_global` / `raphael`), MIUI 12.5.2 Gl
 
 ## License
 
-Original project-authored module files are licensed under the repository's [MIT License](../LICENSE). Third-party components, if any, remain subject to their own licences.
+Original project-authored module files are licensed under the repository's [MIT License](../LICENSE). The `META-INF/com/google/android/update-binary` installer wrapper is adapted from Magisk and is covered by GPL-3.0-or-later; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) and [LICENSES/GPL-3.0.txt](../LICENSES/GPL-3.0.txt).
