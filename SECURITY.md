@@ -8,7 +8,7 @@ Security reports are currently accepted for **System Suspend SELinux Permissions
 
 Please do not publish exploitable details in a public issue.
 
-If GitHub private vulnerability reporting is enabled for this repository, use the **Security → Report a vulnerability** option. If that option is unavailable, contact the repository maintainer privately through GitHub.
+If GitHub private vulnerability reporting is enabled for this repository, use **Security → Report a vulnerability**. If it is unavailable, do not post exploit details or sensitive logs in a public issue. Instead, open a brief issue asking the maintainer to provide a private reporting channel.
 
 Include, where possible:
 
@@ -22,7 +22,7 @@ Do not include passwords, account credentials, device unlock codes, personal dat
 
 ## Scope
 
-This project adds a limited set of SELinux allow rules for the Android `system_suspend` domain. Reports involving unexpected permissions, installer behaviour, policy changes, or unintended access are relevant.
+This project adds eight read-only SELinux allow rules for the Android `system_suspend` domain. The rules are based on SELinux type labels rather than individual filesystem paths. Reports involving unexpectedly broad access, installer behaviour, policy changes, or unintended access are relevant.
 
 Unrelated SELinux denials from other domains are not automatically caused by this module. Please identify the affected domain and permission when reporting an issue.
 
