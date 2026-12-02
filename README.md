@@ -108,4 +108,6 @@ SHA-256 of the v1.0.4 ZIP is published in `releases/SHA256SUMS`.
 
 ## License
 
-No open-source license has been assigned to this repository. Public visibility does not grant permission to redistribute, modify, or reuse the code. All rights remain with the applicable copyright holder unless a license is added.
+This repository is licensed under the [MIT License](LICENSE).
+
+You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the MIT License conditions. Copies or substantial portions must retain the copyright and permission notice. The software is provided "as is", without warranty.
